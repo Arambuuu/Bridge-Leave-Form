@@ -166,54 +166,6 @@
       }
       .sig-clear-btn:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground) / 0.3); }
 
-      /* ── FORM PREVIEW (printed document — kept as a formal paper form) ── */
-      #preview {
-        overflow: hidden;
-        font-family: "IBM Plex Sans", sans-serif;
-        background: #fff;
-        color: #000;
-        width: 100%;
-        border: 2px solid #000;
-      }
-      .preview-header-company { border-bottom: 2px solid #000; padding: 10px 14px 6px; }
-      .company-name { font-size: 18px; font-weight: 700; letter-spacing: 0.02em; }
-      .company-address { font-size: 10px; color: #333; }
-      .form-title-bar {
-        background: #fff; border-bottom: 2px solid #000; text-align: center;
-        padding: 5px; font-weight: 600; font-size: 12px; letter-spacing: 0.1em;
-      }
-      .form-row { display: flex; border-bottom: 1px solid #000; }
-      .form-cell { padding: 6px 10px; font-size: 10px; border-right: 1px solid #000; position: relative; }
-      .form-cell:last-child { border-right: none; }
-      .cell-label { font-size: 9px; color: #333; display: block; margin-bottom: 2px; }
-      .cell-value { font-size: 11px; font-weight: 500; min-height: 16px; }
-      .emp-status-box { display: flex; flex-direction: column; gap: 2px; font-size: 9px; }
-      .status-row { display: flex; align-items: center; gap: 4px; }
-      .check-box { width: 10px; height: 10px; border: 1px solid #000; display: inline-flex; align-items: center; justify-content: center; font-size: 8px; }
-      .leave-types-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 3px 6px; margin-top: 4px; }
-      .leave-type-item { display: flex; align-items: center; gap: 3px; font-size: 9px; }
-      .leave-underline { width: 30px; border-bottom: 1px solid #000; display: inline-block; height: 10px; font-size: 9px; text-align: center; }
-      .purpose-cell { padding: 6px 10px 24px; font-size: 10px; border-bottom: 1px solid #000; }
-      .duration-header { text-align: center; font-size: 10px; letter-spacing: 0.08em; font-weight: 600; padding: 4px; border-bottom: 1px solid #000; background: #fff; }
-      .duration-sub { display: flex; border-bottom: 1px solid #000; }
-      .duration-dates { flex: 2; border-right: 1px solid #000; text-align: center; font-size: 9px; font-weight: 600; padding: 3px; letter-spacing: 0.06em; }
-      .duration-hours { flex: 1; text-align: center; font-size: 9px; font-weight: 600; padding: 3px; letter-spacing: 0.06em; }
-      .duration-row { display: flex; border-bottom: 1px solid #000; }
-      .duration-from { flex: 1; border-right: 1px solid #000; padding: 6px 10px 20px; font-size: 9px; }
-      .duration-to { flex: 1; border-right: 1px solid #000; padding: 6px 10px 20px; font-size: 9px; }
-      .duration-hrs-val { flex: 1; padding: 6px 10px 20px; font-size: 9px; }
-      .sig-row { display: flex; border-bottom: 1px solid #000; }
-      .sig-cell {
-        flex: 1; border-right: 1px solid #000; padding: 6px 10px 10px; font-size: 9px;
-        display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 64px;
-      }
-      .sig-cell:last-child { border-right: none; }
-      .sig-name { font-size: 10px; font-weight: 600; text-align: center; margin-top: 2px; }
-      .sig-footer-row { display: flex; }
-      .sig-footer-cell { flex: 1; border-right: 1px solid #000; text-align: center; font-size: 9px; padding: 4px 6px; font-weight: 600; letter-spacing: 0.04em; }
-      .sig-footer-cell:last-child { border-right: none; }
-      #p-empSig { max-width: 100%; max-height: 48px; object-fit: contain; display: none; }
-
       /* ── PRINT / PDF STYLES ── */
       @media print {
         body * { visibility: hidden; }
@@ -231,6 +183,35 @@
         @page { size: A4 portrait; margin: 15mm; }
       }
     </style>
+
+    <style id="previewStyles">
+#preview{overflow:hidden;font-family:"IBM Plex Sans",sans-serif;background:#fff;color:#000;width:100%;min-width:640px;border:2px solid #000;font-size:10px}
+#preview *{box-sizing:border-box}
+.preview-header-company{border-bottom:2px solid #000;padding:10px 14px 6px}
+.company-name{font-size:18px;font-weight:700;letter-spacing:.02em}
+.company-address{font-size:10px;color:#333}
+.form-title-bar{border-bottom:1px solid #000;text-align:center;padding:5px;font-weight:600;font-size:12px;letter-spacing:.1em}
+.lf-row{display:flex;border-bottom:1px solid #000}
+.lf-cell{padding:5px 8px;font-size:10px;border-right:1px solid #000;min-width:0}
+.lf-cell:last-child{border-right:none}
+.lf-lbl{font-size:9px;display:block}
+.lf-val{font-size:11px;font-weight:600;min-height:15px;margin-top:3px}
+.lf-center{text-align:center;font-weight:600;font-size:9.5px;letter-spacing:.06em}
+.lf-grid{display:grid;grid-template-columns:58fr 42fr}
+.lf-l{min-width:0;border-right:1px solid #000;border-bottom:1px solid #000;display:flex;flex-direction:column}
+.lf-r{min-width:0;border-bottom:1px solid #000;display:flex;flex-direction:column}
+.lf-l>.lf-row:last-child,.lf-r>.lf-row:last-child{border-bottom:none}
+.lf-item{display:flex;align-items:flex-end;gap:4px;font-size:9px}
+.lf-between{display:flex;justify-content:space-between;gap:8px}
+.lf-blank{display:inline-block;width:36px;height:12px;border-bottom:1px solid #000;text-align:center;font-size:9px;line-height:11px}
+.lf-line{flex:1;min-width:18px;height:12px;border-bottom:1px solid #000}
+.leave-type-item{display:flex;align-items:flex-end;gap:3px;font-size:9px}
+.leave-underline{display:inline-block;width:38px;height:12px;border-bottom:1px solid #000;text-align:center;font-size:9px;line-height:11px}
+.lf-name{font-size:10px;font-weight:600;text-align:center;margin-top:auto;padding-top:4px}
+#p-empSig{max-width:100%;max-height:44px;object-fit:contain;display:none}
+.lf-legend{padding:5px 8px 6px;font-size:8px;border-top:none}
+.lf-legend-grid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:2px 8px;margin-top:2px}
+    </style>
   </head>
   <body>
     <!-- HEADER -->
@@ -247,7 +228,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <div class="max-w-[1600px] mx-auto px-6 py-8 grid grid-cols-1 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6">
       <!-- LEFT: INPUT PANEL -->
       <div class="sc-card p-6">
         <div class="sc-section-title mb-5">Fill in the fields below</div>
@@ -339,14 +320,29 @@
           </div>
         </div>
 
+        <!-- PRINT OPTIONS -->
+        <div class="flex flex-wrap items-end gap-5 mt-8">
+          <div style="min-width:170px">
+            <label class="sc-label">Paper size</label>
+            <select id="paperSize" class="sc-select">
+              <option value="a4">A4 (210 × 297 mm)</option>
+              <option value="letter">Letter (8.5 × 11 in)</option>
+              <option value="legal">Legal (8.5 × 14 in)</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2 text-sm cursor-pointer" style="color:hsl(var(--foreground));padding-bottom:9px;">
+            <input type="checkbox" id="twoUp" class="sc-checkbox pref" checked /> 2 copies per page
+          </label>
+        </div>
+
         <!-- ACTIONS -->
-        <div class="flex flex-wrap gap-3 mt-8 pt-6" style="border-top:1px solid hsl(var(--border));">
-          <button class="sc-btn sc-btn-primary" onclick="downloadPDF()">Download PDF (A4)</button>
-          <button class="sc-btn sc-btn-outline" onclick="window.print()">Print</button>
+        <div class="flex flex-wrap gap-3 mt-5 pt-6" style="border-top:1px solid hsl(var(--border));">
+          <button class="sc-btn sc-btn-primary" onclick="downloadPDF()">Download PDF</button>
+          <button class="sc-btn sc-btn-outline" onclick="downloadPDF()">Print</button>
           <button class="sc-btn sc-btn-ghost" onclick="resetForm()">Reset</button>
         </div>
         <p style="font-size:11.5px;color:hsl(var(--muted-foreground));margin-top:12px;">
-          PDF tip: in the save dialog, set "Destination" to "Save as PDF" and paper to A4.
+          PDF tip: in the print dialog, set "Destination" to "Save as PDF", margins to "None" and scale to 100%.
         </p>
       </div>
 
@@ -361,77 +357,189 @@
                 <div class="company-address">BiBu Square, Liwayway Village, Magugpo East Tagum City, DDN</div>
               </div>
               <div class="form-title-bar">LEAVE APPLICATION FORM</div>
-              <div class="form-row">
-                <div class="form-cell" style="flex:2.5">
-                  <span class="cell-label">EMPLOYEE'S NAME</span>
-                  <div class="cell-value" id="p-empName">&nbsp;</div>
+
+              <!-- Name / Section / ID -->
+              <div class="lf-row" style="border-bottom:1px solid #000">
+                <div class="lf-cell" style="flex:405">
+                  <span class="lf-lbl">EMPLOYEE'S NAME</span>
+                  <div class="lf-val" id="p-empName">&nbsp;</div>
                 </div>
-                <div class="form-cell" style="flex:2">
-                  <span class="cell-label">POSITION</span>
-                  <div class="cell-value" id="p-position">&nbsp;</div>
+                <div class="lf-cell" style="flex:285">
+                  <span class="lf-lbl">SECTION/DEPT./DIVISION</span>
+                  <div class="lf-val">&nbsp;</div>
                 </div>
-                <div class="form-cell" style="flex:1;min-width:90px">
-                  <span class="cell-label">Employment Status</span>
-                  <div class="emp-status-box">
-                    <div class="status-row"><span class="check-box" id="p-reg-box"></span> REG</div>
-                    <div class="status-row"><span class="check-box" id="p-prob-box"></span> PROB</div>
+                <div class="lf-cell" style="flex:105">
+                  <span class="lf-lbl">ID NO.</span>
+                  <div class="lf-val">&nbsp;</div>
+                </div>
+              </div>
+
+              <div class="lf-grid">
+                <!-- R1 left: Employment status | Date hired -->
+                <div class="lf-l">
+                  <div class="lf-row" style="flex:1">
+                    <div class="lf-cell" style="flex:348">
+                      <span class="lf-lbl">Employment Status</span>
+                      <div class="lf-between" style="margin-top:10px;padding:0 6px">
+                        <span class="lf-item"><span class="lf-blank" id="p-reg-box"></span> REG</span>
+                        <span class="lf-item"><span class="lf-blank" id="p-prob-box"></span> PROB</span>
+                        <span class="lf-item"><span class="lf-blank"></span> CON</span>
+                      </div>
+                    </div>
+                    <div class="lf-cell" style="flex:114">
+                      <span class="lf-lbl">Date Hired</span>
+                      <div class="lf-val">&nbsp;</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- R1 right: FOR HR USE ONLY -->
+                <div class="lf-r">
+                  <div class="lf-center" style="padding:4px;border-bottom:1px solid #000;font-size:10px;">FOR HR USE ONLY</div>
+                  <div class="lf-row" style="flex:1">
+                    <div class="lf-cell" style="flex:153">
+                      <span class="lf-lbl">Anniversary Date</span>
+                      <div class="lf-val">&nbsp;</div>
+                    </div>
+                    <div class="lf-cell" style="flex:180">
+                      <span class="lf-lbl">Years in current position</span>
+                      <div class="lf-val">&nbsp;</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- R2 left: Type of leave + contact -->
+                <div class="lf-l">
+                  <div class="lf-row">
+                    <div class="lf-cell" style="flex:1">
+                      <span class="lf-lbl">Type of Leave applied for</span>
+                      <div id="p-leaveTypes" style="margin-top:2px"></div>
+                    </div>
+                  </div>
+                  <div class="lf-row" style="flex:1">
+                    <div class="lf-cell" style="flex:1;min-height:30px">
+                      <span class="lf-lbl">Contact / address during Leave</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- R2 right: Remaining leave -->
+                <div class="lf-r">
+                  <div class="lf-row" style="flex:1">
+                    <div class="lf-cell" style="flex:1">
+                      <span class="lf-lbl" style="text-align:center;margin-bottom:6px">Remaining Leave with Pay as of Filing Date</span>
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:9px">
+                        <div class="lf-item">VL <span class="lf-line"></span></div>
+                        <div class="lf-item">SL <span class="lf-line"></span></div>
+                        <div class="lf-item">EL <span class="lf-line"></span></div>
+                        <div class="lf-item">BRL <span class="lf-line"></span></div>
+                        <div class="lf-item">PL <span class="lf-line"></span></div>
+                        <div class="lf-item">ML <span class="lf-line"></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- R3 left: Purpose -->
+                <div class="lf-l">
+                  <div class="lf-row" style="flex:1">
+                    <div class="lf-cell" style="flex:1;min-height:40px">
+                      <span class="lf-lbl">Purpose of Leave</span>
+                      <div class="lf-val" style="white-space:pre-wrap" id="p-purpose">&nbsp;</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- R3 right: HR signature -->
+                <div class="lf-r">
+                  <div class="lf-row" style="flex:1">
+                    <div class="lf-cell" style="flex:1;display:flex;align-items:flex-end;gap:4px;font-size:9px;padding-bottom:8px">
+                      HR's Signature <span class="lf-line"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- R4 left: Duration + bottom signatures -->
+                <div class="lf-l" style="border-bottom:none">
+                  <div class="lf-center" style="padding:4px;border-bottom:1px solid #000">DURATION OF LEAVE</div>
+                  <div class="lf-row">
+                    <div class="lf-cell lf-center" style="flex:348">INCLUSIVE DATES</div>
+                    <div class="lf-cell lf-center" style="flex:114;font-size:7.5px;display:flex;align-items:center;justify-content:center">NO OF HOURS/DAYS</div>
+                  </div>
+                  <div class="lf-row">
+                    <div class="lf-cell" style="flex:177;min-height:38px;font-size:9px">From:
+                      <div class="lf-val" id="p-leaveFrom">&nbsp;</div>
+                    </div>
+                    <div class="lf-cell" style="flex:171;font-size:9px">To:
+                      <div class="lf-val" id="p-leaveTo">&nbsp;</div>
+                    </div>
+                    <div class="lf-cell" style="flex:114">
+                      <div class="lf-val" id="p-noHours">&nbsp;</div>
+                    </div>
+                  </div>
+                  <div class="lf-row" style="flex:1;min-height:80px">
+                    <div class="lf-cell" style="flex:238;display:flex;flex-direction:column;justify-content:flex-end;align-items:center">
+                      <img id="p-empSig" alt="Employee Signature" />
+                      <div style="font-style:italic;font-size:9px;margin-top:2px">Employee's Signature</div>
+                    </div>
+                    <div style="flex:224;display:flex;flex-direction:column;min-width:0">
+                      <div class="lf-cell" style="flex:1;border-bottom:1px solid #000;font-size:9px;display:flex;gap:4px;align-items:flex-start">Date Filed: <b style="font-size:10px" id="p-dateFiled">&nbsp;</b></div>
+                      <div class="lf-cell" style="flex:1;font-size:9px;display:flex;gap:4px;align-items:flex-start">Position: <b style="font-size:10px" id="p-position">&nbsp;</b></div>
+                    </div>
+                  </div>
+                  <div class="lf-row" style="min-height:52px">
+                    <div class="lf-cell" style="flex:238;display:flex;flex-direction:column">
+                      <span class="lf-lbl" style="font-size:10px">RECOMMENDED BY</span>
+                    </div>
+                    <div class="lf-cell" style="flex:224;display:flex;flex-direction:column">
+                      <span class="lf-lbl" style="font-size:10px">NOTED BY</span>
+                      <div class="lf-name" id="p-notedBy">Elkin Lao</div>
+                    </div>
+                  </div>
+                  <div class="lf-row">
+                    <div class="lf-cell lf-center" style="flex:238;font-weight:500;letter-spacing:0;padding:3px">Immediate Supervisor</div>
+                    <div class="lf-cell lf-center" style="flex:224;font-weight:500;letter-spacing:0;padding:3px">Chief-of-Staff</div>
+                  </div>
+                </div>
+                <!-- R4 right: Action taken + approvals -->
+                <div class="lf-r" style="border-bottom:none">
+                  <div style="padding:4px 8px 6px;border-bottom:1px solid #000">
+                    <div class="lf-center" style="margin-bottom:5px">ACTION TAKEN</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 14px">
+                      <div class="lf-item"><span class="lf-blank" style="width:46px"></span> Approved</div>
+                      <div class="lf-item"><span class="lf-blank" style="width:46px"></span> With Pay</div>
+                      <div class="lf-item"><span class="lf-blank" style="width:46px"></span> Disapproved</div>
+                      <div class="lf-item"><span class="lf-blank" style="width:46px"></span> Without Pay</div>
+                    </div>
+                  </div>
+                  <div class="lf-row" style="flex:1;min-height:70px">
+                    <div style="flex:70;display:flex;flex-direction:column;border-right:1px solid #000;min-width:0">
+                      <div class="lf-cell" style="flex:1"><span class="lf-lbl">ENDORSED FOR APPROVAL</span></div>
+                      <div class="lf-cell lf-center" style="border-top:1px solid #000;font-weight:500;letter-spacing:0;padding:3px">Department Head</div>
+                    </div>
+                    <div class="lf-cell" style="flex:30"><span class="lf-lbl" style="text-align:right">DATE</span></div>
+                  </div>
+                  <div class="lf-row" style="flex:1;min-height:70px">
+                    <div style="flex:70;display:flex;flex-direction:column;border-right:1px solid #000;min-width:0">
+                      <div class="lf-cell" style="flex:1;display:flex;flex-direction:column">
+                        <span class="lf-lbl">APPROVED BY</span>
+                        <div class="lf-name" id="p-approvedBy">&nbsp;</div>
+                      </div>
+                      <div class="lf-cell lf-center" style="border-top:1px solid #000;font-weight:500;letter-spacing:0;padding:3px">Division Head / President</div>
+                    </div>
+                    <div class="lf-cell" style="flex:30"><span class="lf-lbl" style="text-align:right">DATE</span></div>
                   </div>
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-cell" style="flex:3">
-                  <span class="cell-label">Type of Leave Applied for</span>
-                  <div class="leave-types-grid" id="p-leaveTypes"></div>
+
+              <div class="lf-legend" style="border-top:1px solid #000">
+                <b>Leave Codes:</b>
+                <div class="lf-legend-grid">
+                  <span>(VL) Vacation Leave</span><span>(BL) Birthday Leave</span><span>(ML) Maternity Leave</span><span>(BRL) Bereavement Leave</span>
+                  <span>(SL) Sick Leave</span><span>(PL) Paternity Leave</span><span>(EL) Emergency Leave</span><span>(AWP) Absence with Permission</span>
                 </div>
-                <div class="form-cell" style="flex:1.2">
-                  <span class="cell-label">Date Filed</span>
-                  <div class="cell-value" id="p-dateFiled">&nbsp;</div>
-                </div>
-              </div>
-              <div class="purpose-cell">
-                <span class="cell-label">Purpose of Leave</span>
-                <div style="font-size:11px;font-weight:600;margin-top:4px;white-space:pre-wrap;" id="p-purpose">&nbsp;</div>
-              </div>
-              <div class="duration-header">DURATION OF LEAVE</div>
-              <div class="duration-sub">
-                <div class="duration-dates">INCLUSIVE DATES</div>
-                <div class="duration-hours">NO. HOURS/DAYS</div>
-              </div>
-              <div class="duration-row">
-                <div class="duration-from">
-                  FROM<br />
-                  <div style="font-size:11px;font-weight:600;margin-top:6px" id="p-leaveFrom">&nbsp;</div>
-                </div>
-                <div class="duration-to">
-                  TO<br />
-                  <div style="font-size:11px;font-weight:600;margin-top:6px" id="p-leaveTo">&nbsp;</div>
-                </div>
-                <div class="duration-hrs-val">
-                  <div style="font-size:11px;font-weight:600;margin-top:18px" id="p-noHours">&nbsp;</div>
-                </div>
-              </div>
-              <div class="sig-row">
-                <div class="sig-cell" style="flex:1">
-                  <img id="p-empSig" alt="Employee Signature" />
-                </div>
-                <div class="sig-cell" style="flex:1">&nbsp;</div>
-                <div class="sig-cell" style="flex:1">
-                  <div class="sig-name" id="p-notedBy">Elkin Lao</div>
-                </div>
-                <div class="sig-cell" style="flex:1">
-                  <div class="sig-name" id="p-approvedBy">&nbsp;</div>
-                </div>
-              </div>
-              <div class="sig-footer-row">
-                <div class="sig-footer-cell">Employee's Signature</div>
-                <div class="sig-footer-cell">Immediate Supervisor</div>
-                <div class="sig-footer-cell">Chief-of-Staff</div>
-                <div class="sig-footer-cell">NGT &nbsp;/&nbsp; DTK</div>
               </div>
             </div>
           </div>
           <div style="font-size:11px;color:hsl(var(--muted-foreground));margin-top:12px;">
-            A4 · optimised for PDF download &amp; print
+            Preview of a single form · print output follows the paper size and copies option
           </div>
         </div>
       </div>
@@ -458,12 +566,12 @@
         const df = document.getElementById("dateFiled").value;
         document.getElementById("p-dateFiled").textContent = df ? fmt(df) : "\u00A0";
 
-        const checked = [...document.querySelectorAll("input.sc-checkbox:checked")].map(el => el.value);
+        const checked = [...document.querySelectorAll("input.sc-checkbox:not(#twoUp):checked")].map(el => el.value);
         const leaveContainer = document.getElementById("p-leaveTypes");
         leaveContainer.innerHTML = "";
-        [["VL","BRL","ML","AWP"], ["EL","BL","PL","SL"]].forEach(row => {
+        [["VL","SL","BL","ML"], ["EL","BRL","AWP","PL"]].forEach(row => {
           const rowDiv = document.createElement("div");
-          rowDiv.style.cssText = "display:flex;gap:14px;";
+          rowDiv.style.cssText = "display:flex;justify-content:space-between;gap:8px;margin-top:7px;padding:0 4px;";
           row.forEach(lt => {
             const span = document.createElement("span");
             span.className = "leave-type-item";
@@ -533,7 +641,7 @@
 
       function resetForm() {
         document.querySelectorAll("input[type=text], input[type=date], textarea").forEach(el => el.value = "");
-        document.querySelectorAll("input.sc-checkbox").forEach(el => el.checked = false);
+        document.querySelectorAll("input.sc-checkbox:not(#twoUp)").forEach(el => el.checked = false);
         document.querySelector('input[name="empStatus"][value="REG"]').checked = true;
         document.getElementById("notedBy").value = "Elkin Lao";
         clearSig({ stopPropagation: () => {} });
@@ -541,15 +649,28 @@
       }
 
       function downloadPDF() {
-        // Grab all current form data and snapshot the preview HTML
+        const previewCss = document.getElementById("previewStyles").textContent;
         const previewHTML = document.getElementById("preview").outerHTML;
         const empName = document.getElementById("empName").value.trim() || "Leave";
         const dateFiled = document.getElementById("dateFiled").value || new Date().toISOString().split("T")[0];
         const filename = `LeaveApplication_${empName.replace(/\s+/g,"_")}_${dateFiled}`;
 
-        // Build a self-contained print page in a hidden iframe
+        // Paper sizes in mm
+        const papers = {
+          a4:     { w: 210,   h: 297,   css: "A4 portrait" },
+          letter: { w: 215.9, h: 279.4, css: "letter portrait" },
+          legal:  { w: 215.9, h: 355.6, css: "legal portrait" }
+        };
+        const paper = papers[document.getElementById("paperSize").value] || papers.a4;
+        const twoUp = document.getElementById("twoUp").checked;
+        const margin = 8, gap = 6;
+        const slotH = ((paper.h - margin * 2 - gap - 1) / 2).toFixed(2);
+
+        const slot = `<div class="slot"><div class="fit">${previewHTML}</div></div>`;
+        const body = twoUp ? slot + '<div class="cut"></div>' + slot : slot;
+
         const iframe = document.createElement("iframe");
-        iframe.style.cssText = "position:fixed;top:-9999px;left:-9999px;width:0;height:0;border:none;";
+        iframe.style.cssText = "position:fixed;top:-9999px;left:-9999px;width:" + paper.w + "mm;height:" + paper.h + "mm;border:none;";
         document.body.appendChild(iframe);
 
         const doc = iframe.contentWindow.document;
@@ -560,57 +681,37 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "IBM Plex Sans", sans-serif; background: #fff; color: #000; }
-  #preview { font-family: "IBM Plex Sans", sans-serif; background: #fff; color: #000; width: 100%; border: 2px solid #000; }
-  .preview-header-company { border-bottom: 2px solid #000; padding: 10px 14px 6px; }
-  .company-name { font-size: 18px; font-weight: 700; letter-spacing: 0.02em; }
-  .company-address { font-size: 10px; color: #333; }
-  .form-title-bar { background: #fff; border-bottom: 2px solid #000; text-align: center; padding: 5px; font-weight: 600; font-size: 12px; letter-spacing: 0.1em; }
-  .form-row { display: flex; border-bottom: 1px solid #000; }
-  .form-cell { padding: 6px 10px; font-size: 10px; border-right: 1px solid #000; position: relative; }
-  .form-cell:last-child { border-right: none; }
-  .cell-label { font-size: 9px; color: #333; display: block; margin-bottom: 2px; }
-  .cell-value { font-size: 11px; font-weight: 500; min-height: 16px; }
-  .emp-status-box { display: flex; flex-direction: column; gap: 2px; font-size: 9px; }
-  .status-row { display: flex; align-items: center; gap: 4px; }
-  .check-box { width: 10px; height: 10px; border: 1px solid #000; display: inline-flex; align-items: center; justify-content: center; font-size: 8px; }
-  .leave-types-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 3px 6px; margin-top: 4px; }
-  .leave-type-item { display: flex; align-items: center; gap: 3px; font-size: 9px; }
-  .leave-underline { width: 30px; border-bottom: 1px solid #000; display: inline-block; height: 10px; font-size: 9px; text-align: center; }
-  .purpose-cell { padding: 6px 10px 24px; font-size: 10px; border-bottom: 1px solid #000; }
-  .duration-header { text-align: center; font-size: 10px; letter-spacing: 0.08em; font-weight: 600; padding: 4px; border-bottom: 1px solid #000; background: #fff; }
-  .duration-sub { display: flex; border-bottom: 1px solid #000; }
-  .duration-dates { flex: 2; border-right: 1px solid #000; text-align: center; font-size: 9px; font-weight: 600; padding: 3px; letter-spacing: 0.06em; }
-  .duration-hours { flex: 1; text-align: center; font-size: 9px; font-weight: 600; padding: 3px; letter-spacing: 0.06em; }
-  .duration-row { display: flex; border-bottom: 1px solid #000; }
-  .duration-from { flex: 1; border-right: 1px solid #000; padding: 6px 10px 20px; font-size: 9px; }
-  .duration-to { flex: 1; border-right: 1px solid #000; padding: 6px 10px 20px; font-size: 9px; }
-  .duration-hrs-val { flex: 1; padding: 6px 10px 20px; font-size: 9px; }
-  .sig-row { display: flex; border-bottom: 1px solid #000; }
-  .sig-cell { flex: 1; border-right: 1px solid #000; padding: 6px 10px 10px; font-size: 9px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 64px; }
-  .sig-cell:last-child { border-right: none; }
-  .sig-name { font-size: 10px; font-weight: 600; text-align: center; margin-top: 2px; }
-  .sig-footer-row { display: flex; }
-  .sig-footer-cell { flex: 1; border-right: 1px solid #000; text-align: center; font-size: 9px; padding: 4px 6px; font-weight: 600; letter-spacing: 0.04em; }
-  .sig-footer-cell:last-child { border-right: none; }
-  #p-empSig { max-width: 100%; max-height: 48px; object-fit: contain; }
-  @page { size: A4 portrait; margin: 15mm; }
-  @media print {
-    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .form-row, .form-cell, .sig-row, .sig-cell, .sig-footer-row, .sig-footer-cell,
-    .duration-row, .duration-from, .duration-to, .duration-hrs-val, .duration-sub,
-    .duration-dates, .duration-hours, .purpose-cell, .preview-header-company,
-    .form-title-bar, .duration-header { border-color: #000 !important; }
-  }
+  html, body { background: #fff; color: #000; font-family: "IBM Plex Sans", sans-serif; }
+  ${previewCss}
+  @page { size: ${paper.css}; margin: 0; }
+  .page { width: ${paper.w}mm; height: ${paper.h - 1}mm; padding: ${margin}mm; overflow: hidden; }
+  .slot { position: relative; width: 100%; height: ${slotH}mm; overflow: hidden; }
+  .fit { position: absolute; top: 0; left: 0; width: 760px; transform-origin: top left; }
+  .fit #preview { min-width: 0; }
+  .cut { height: ${gap}mm; position: relative; }
+  .cut::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #999; }
+  @media print { html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
-</head><body>${previewHTML}<script>window.onload=function(){window.focus();window.print();}<\/script></body></html>`);
+</head><body><div class="page">${body}</div><script>
+  function fit() {
+    document.querySelectorAll(".slot").forEach(function(sl) {
+      var f = sl.querySelector(".fit");
+      var sw = sl.clientWidth, sh = sl.clientHeight;
+      var k = Math.min(sw / f.offsetWidth, sh / f.offsetHeight) * 0.98;
+      f.style.transform = "scale(" + k + ")";
+      f.style.left = ((sw - f.offsetWidth * k) / 2) + "px";
+    });
+  }
+  window.onload = function() {
+    var go = function() { fit(); setTimeout(function(){ window.focus(); window.print(); }, 150); };
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); } else { go(); }
+  };
+<\/script></body></html>`);
         doc.close();
 
-        // Clean up iframe after print dialog closes
         iframe.contentWindow.onafterprint = function() {
-          document.body.removeChild(iframe);
+          if (document.body.contains(iframe)) document.body.removeChild(iframe);
         };
-        // Fallback cleanup
         setTimeout(() => {
           if (document.body.contains(iframe)) document.body.removeChild(iframe);
         }, 60000);
